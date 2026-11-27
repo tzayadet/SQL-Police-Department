@@ -1,52 +1,48 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/DATABASE_PRACTICE-SQL_POLICE_DEPARTMENT-101010?style=for-the-badge&labelColor=050805&color=00FF41" alt="SQL Police Department"/>
-  <img src="https://img.shields.io/badge/SQL-QUERY_EXERCISES-101010?style=for-the-badge&logo=postgresql&logoColor=00FF41" alt="SQL"/>
-</p>
+<p align="center"><a href="https://tzayadet.github.io/SQL-Police-Department/"><img src="https://raw.githubusercontent.com/tzayadet/CTF/main/docs/assets/ctf-arena.png?v=embroidered" alt="Bandera morada y radar de la serie CTF Arena" width="100%"></a></p>
 
-# SQL Police Department · Query Exercises
-
-Personal SQL solutions for analytical exercises based on a fictional police-department database. This repository contains query solutions, not the original application or database.
+<h1 align="center">SQL Police Department</h1>
 
 <p align="center">
-  <a href="https://tzayadet.github.io/SQL-Police-Department/"><strong>LIVE DEMO ↗</strong></a> ·
-  <a href="https://github.com/tzayadet/SQL-Police-Department"><strong>SOURCE CODE</strong></a>
+  <a href="https://tzayadet.github.io/SQL-Police-Department/"><img src="https://img.shields.io/badge/Abrir-Portada-CCFA59?style=for-the-badge&amp;labelColor=161322" alt="Abrir la portada"></a>
+  <a href="https://tzayadet.github.io/CTF/"><img src="https://img.shields.io/badge/Serie-CTF%20Arena-BE9BFC?style=for-the-badge&amp;labelColor=161322" alt="CTF Arena"></a>
 </p>
 
-## Exercises
+Resolví diez ejercicios de SQL sobre el esquema de un departamento ficticio.
 
-| Exercise | Solution |
-|---:|---|
-| 01 | [sql-police-department-1.sql](sql-police-department-1.sql) |
-| 02 | [sql-police-department-2.sql](sql-police-department-2.sql) |
-| 03 | [sql-police-department-3.sql](sql-police-department-3.sql) |
-| 04 | [sql-police-department-4.sql](sql-police-department-4.sql) |
-| 05 | [sql-police-department-5.sql](sql-police-department-5.sql) |
-| 06 | [sql-police-department-6.sql](sql-police-department-6.sql) |
-| 07 | [sql-police-department-7.sql](sql-police-department-7.sql) |
-| 08 | [sql-police-department-8.sql](sql-police-department-8.sql) |
-| 09 | [sql-police-department-9.sql](sql-police-department-9.sql) |
-| 10 | [sql-police-department-10.sql](sql-police-department-10.sql) |
+## Ejercicios
 
-## Concepts practised
+| Práctica | Objetivo | Archivo |
+| --- | --- | --- |
+| Usuarios | Consulta todos los registros de la tabla de usuarios. | [Ver](sql-police-department-1.sql) |
+| Datos de la lista de correo | Muestra nombre, número de hijos y apellido. | [Ver](sql-police-department-2.sql) |
+| Direcciones de correo | Muestra el correo electrónico y el nombre de cada entrada. | [Ver](sql-police-department-3.sql) |
+| Nombres de usuario únicos | Devuelve los nombres de usuario sin duplicados. | [Ver](sql-police-department-4.sql) |
+| Usuarios por apellido | Devuelve los usuarios ordenados por apellido ascendente. | [Ver](sql-police-department-5.sql) |
+| Altas recientes | Ordena los registros por fecha de alta descendente. | [Ver](sql-police-department-6.sql) |
+| Suscripciones y comentarios | Muestra la fecha de suscripción y el número de comentarios, de mayor a menor y sin duplicados. | [Ver](sql-police-department-7.sql) |
+| Suscripciones con desempate | Ordena las fechas de suscripción de menor a mayor y, en empate, el número de comentarios de mayor a menor. | [Ver](sql-police-department-8.sql) |
+| Tres registros | Ordena por número de hijos y fecha de alta, ambos en orden ascendente, y devuelve tres filas. | [Ver](sql-police-department-9.sql) |
+| Veinte altas | Devuelve veinte combinaciones distintas de apellido, alta y cambios de contraseña. Ordena por alta y, en empate, por número de cambios, ambos descendentes. | [Ver](sql-police-department-10.sql) |
 
-- `SELECT`, column projection and row selection.
-- `WHERE`, conditions and filtering.
-- `DISTINCT` for removing duplicate results.
-- `ORDER BY` for ascending and descending sorting.
-- `LIMIT` for restricting result size.
+## Pasos
 
-## Run the exercises
+1. Identifico las columnas y la tabla del ejercicio.
+2. Aplico las condiciones y el orden que pide el enunciado.
+3. Compruebo duplicados, desempates y límites de filas cuando corresponda.
 
-Execute each query in a SQL engine against the schema provided by the exercise. The repository does not include a database dump or create the required tables, so the queries are not standalone.
+**Herramientas.** Motor SQL con el esquema del reto.
 
-## Attribution
+## Código
 
-The queries and notes are personal practice work. The challenge statement, platform and data model belong to their respective owners.
+```sql
+SELECT DISTINCT Surname, Joined, PasswordChanges
+FROM mailing_list
+ORDER BY Joined DESC, PasswordChanges DESC
+LIMIT 20;
+```
 
-## Showcase and deployment
+Los enunciados y los datos pertenecen a la plataforma del reto. Las consultas requieren su esquema.
 
-The source page is available in [docs/index.html](docs/index.html). It indexes the SQL solutions but does not run a database engine. GitHub Pages is configured through the repository workflow in `.github/workflows/pages.yml`.
+## Licencia
 
-## License
-
-See [LICENSE](LICENSE).
+Consulta [LICENSE](LICENSE).
